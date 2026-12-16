@@ -114,7 +114,7 @@ section{padding:clamp(56px,8vw,96px) 0}
 .pj:nth-child(even) .vis{order:2}
 @media(max-width:900px){.pj{grid-template-columns:1fr}.pj:nth-child(even) .vis{order:0}}
 .vis{background:linear-gradient(160deg,#0f2744,#123a5e);padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;justify-content:center;gap:10px}
-.vis svg{display:block;width:100%;height:auto;border-radius:10px}
+.vis>svg{display:block;width:100%;height:auto;border-radius:10px}
 .vis figcaption,.vis .cap{font-size:12.5px;color:#a9bad0}
 .txt{padding:clamp(22px,3vw,34px)}
 .txt .tag{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.04em;text-transform:uppercase}
@@ -137,13 +137,6 @@ section{padding:clamp(56px,8vw,96px) 0}
 .chat .b b{display:block;margin-bottom:4px}
 .chat .b ol{margin:4px 0 0;padding-left:18px;color:var(--mut)}
 .chat .dr{display:inline-block;font-size:11px;font-weight:700;color:#92400e;background:#fef3c7;border-radius:4px;padding:1px 6px;margin-left:6px}
-/* risk matrix mock */
-.mx{background:#fff;border-radius:12px;padding:16px}
-.mx .g{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-.mx .g i{aspect-ratio:1.6;border-radius:4px;display:block}
-.mx .ax{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:8px}
-.mx .hl{outline:3px solid var(--ink);outline-offset:1px}
-.mx p{font-size:13px;margin-top:10px;color:var(--ink)}
 
 /* skills */
 .sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -180,6 +173,46 @@ section{padding:clamp(56px,8vw,96px) 0}
 .cta small{display:block;margin-top:24px;color:#a9bad0;font-size:14px;position:relative}
 footer{padding:28px 0;color:var(--mut);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+/* approach */
+.flow4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:st}
+@media(max-width:980px){.flow4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.flow4{grid-template-columns:1fr}}
+.st{position:relative;padding:24px 22px 22px}
+.st::after{content:"";position:absolute;top:44px;right:-13px;width:10px;height:10px;border-top:2px solid var(--acc2);border-right:2px solid var(--acc2);transform:rotate(45deg);z-index:1}
+.st:last-child::after{display:none}
+@media(max-width:980px){.st::after{display:none}}
+.st .n{font:800 13px "Plus Jakarta Sans",sans-serif;color:var(--acc);letter-spacing:.06em}
+.st h3{font-size:20px;margin:4px 0 8px}
+.st p{font-size:14.5px;color:var(--mut)}
+.st .use{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink)}
+.st .use b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.st .ic{margin-bottom:14px}
+/* journey */
+.journey{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 18px}
+.journey span{background:var(--accbg);color:#115e59;font-weight:600;font-size:13.5px;padding:6px 12px;border-radius:8px}
+.journey i{width:16px;height:2px;background:var(--acc2);position:relative;display:block}
+.journey i::after{content:"";position:absolute;right:-1px;top:-3px;border:4px solid transparent;border-left:5px solid var(--acc2);border-right:0}
+.journey small{width:100%;font-size:12.5px;color:var(--mut);margin-bottom:2px}
+/* bar charts */
+.bc{background:#fff;border-radius:12px;padding:18px 18px 14px}
+.bc h4{font-size:14.5px;margin-bottom:2px}
+.bc .s{font-size:12.5px;color:var(--mut);margin-bottom:14px}
+.bc .r{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:10px}
+.bc .r>span{font-size:13px;color:var(--mut);line-height:1.3}
+.bc .t{position:relative;height:26px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(50% - 1px),#eef2f6 calc(50% - 1px),#eef2f6 50%)}
+.bc .b{height:100%;border-radius:0 4px 4px 0;display:flex;align-items:center;justify-content:flex-end;min-width:4px;position:relative}
+.bc .b.c{background:#94a3b8}.bc .b.f{background:#0d9488}
+.bc .b em{position:absolute;left:calc(100% + 8px);font-style:normal;font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap}
+.bc .b.f.in em{left:auto;right:8px;color:#fff}
+.bc .b[data-tip]:hover::before{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:0;background:var(--ink);color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;white-space:nowrap;z-index:2}
+.bc .ax{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;font-size:11.5px;color:var(--mut)}
+.bc .ax div{display:flex;justify-content:space-between}
+.bc .k{font-size:13px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink)}
+.sk h3{display:flex;align-items:center;gap:10px}
+.sk h3 .ic{width:34px;height:34px;border-radius:9px;margin:0}
+.sk h3 .ic svg{width:18px;height:18px}
+.looking{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 26px;position:relative}
+.looking span{border:1px solid #3b5878;border-radius:999px;padding:5px 12px;font-size:13.5px;color:#dbe5f0}
 @media print{.top,.row,.cta .row{display:none}.vis{background:#fff}section{padding:20px 0}.card{box-shadow:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -188,7 +221,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <header class="top"><div class="wrap">
 <a class="logo" href="#top"><i>AP</i>Ashmin P</a>
-<nav class="menu" aria-label="Sections"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<nav class="menu" aria-label="Sections"><a href="#about">About</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
 <a class="cv" href="Ashmin_P_Resume.pdf" download>Download resume</a>
 </div></header>
 
@@ -198,7 +231,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <div class="status"><b></b>Open to HSE / EHS roles · M.Tech 2027</div>
 <h1>Ashmin P</h1>
 <p class="role">Safety Engineer · M.Tech Safety Engineering &amp; Analytics, IIT Kharagpur</p>
-<p class="lead">I find the hazards behind near misses and turn them into practical controls: on site with HIRA, RCA, permit-to-work, LOTO and behaviour-based safety, and with data through AI tools that catch missing PPE and learn from past incidents.</p>
+<p class="lead">I help sites find hazards early and control them properly: on the plant floor with HIRA, root cause analysis, permit-to-work, LOTO and behaviour-based safety, and with data through AI tools that catch missing PPE and learn from past incidents.</p>
 <div class="row">
 <a class="btn pr" href="#projects">View my work</a>
 <a class="btn" href="mailto:ashminp02@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
@@ -223,7 +256,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </div>
 </div></section>
 
-<section class="alt" id="experience"><div class="wrap">
+<section class="alt" id="approach"><div class="wrap">
+<div class="sh"><span class="eyebrow">Approach</span><h2>How I approach safety</h2>
+<p>The same four steps run through my site work and my software.</p></div>
+<div class="flow4"><div class="card st"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><span class="n">01 · IDENTIFY</span><h3>Find the hazard</h3><p>Site walks, BBS observation and checklist inspections, talking to the people who do the work.</p><div class="use"><b>Where I used it</b>UltraTech internship: truck-driver BBS study</div></div><div class="card st"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div><span class="n">02 · ASSESS</span><h3>Rate the risk</h3><p>HIRA, JSA and 5×5 likelihood × severity matrices, so the worst risks are handled first.</p><div class="use"><b>Where I used it</b>Trana HSE drafts JSAs · SafetyLens risk matrix</div></div><div class="card st"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><span class="n">03 · CONTROL</span><h3>Put controls in place</h3><p>Engineering barriers, permit-to-work, LOTO, procedures and PPE, then checking they are used.</p><div class="use"><b>Where I used it</b>11-point framework · SafetyAI PPE checks</div></div><div class="card st"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 21v-5h5"/></svg></div><span class="n">04 · LEARN</span><h3>Learn from incidents</h3><p>Incident investigation, root cause analysis (5 Whys) and CAPA, backed by incident data.</p><div class="use"><b>Where I used it</b>SafetyLens: 106,827 OSHA reports coded</div></div></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
 <div class="sh"><span class="eyebrow">Experience</span><h2>Safety internship</h2></div>
 <article class="card job">
 <div class="jobhead">
@@ -245,7 +284,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </div>
 <div>
 <h4>Project: Behaviour-Based Safety (BBS) of truck drivers</h4>
-<p class="sub">How drivers behave during entry, parking, loading and dispatch, and why.</p>
+<p class="sub">How drivers behave at each stage of a truck's visit, and why.</p>
+<div class="journey" aria-label="Stages observed: entry, parking, loading, dispatch"><small>Stages observed</small><span>Entry</span><i></i><span>Parking</span><i></i><span>Loading</span><i></i><span>Dispatch</span></div>
 <div class="steps">
 <div><small>STEP 1</small><b>Observe</b><span>Field observation of driver behaviour</span></div>
 <div><small>STEP 2</small><b>Understand why</b><span>HIRA and root cause talks with drivers</span></div>
@@ -266,7 +306,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </article>
 </div></section>
 
-<section id="projects"><div class="wrap">
+<section class="alt" id="projects"><div class="wrap">
 <div class="sh"><span class="eyebrow">Projects</span><h2>AI tools for safety teams</h2>
 <p>Three projects from my M.Tech, each with a live demo you can try.</p></div>
 <div class="pjs">
@@ -349,6 +389,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <rect x="436" y="336" width="112" height="18" rx="9" fill="#ef4b3f"/><text x="450" y="349" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#fff">1 alert raised</text>
 </svg>
 <figcaption>Illustration of SafetyAI: it tracks each worker on CCTV and flags missing PPE.</figcaption>
+<div class="bc" role="img" aria-label="Bar chart: 36 alerts from single-frame detection fell to 2 correct alerts after multi-frame confirmation">
+<h4>Fewer false alarms on site footage</h4>
+<p class="s">Alerts raised on the same video</p>
+<div class="r"><span>Single-frame detection</span><div class="t"><div class="b c" style="width:90%" data-tip="36 alerts"><em style="left:auto;right:8px;color:#0f2744">36</em></div></div></div>
+<div class="r"><span>Multi-frame confirmation</span><div class="t"><div class="b f" style="width:5%" data-tip="2 alerts, both correct"><em>2 (both correct)</em></div></div></div>
+<div class="ax"><span></span><div><span>0</span><span>20</span><span>40</span></div></div>
+</div>
 </figure>
 <div class="txt">
 <span class="tag">Computer vision</span>
@@ -372,12 +419,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
 <article class="card pj">
 <div class="vis">
-<div class="mx" role="img" aria-label="Illustration of a five by five likelihood and severity risk matrix with one high-severity cell highlighted">
-<div class="g" id="mx"></div>
-<div class="ax"><span>Likelihood →</span><span>Severity ↑</span></div>
-<p><b>Transportation:</b> 2.8% of cases, but 46% of deaths</p>
+<div class="bc" role="img" aria-label="Bar chart: transportation events are 2.8% of injury cases but 46% of deaths">
+<h4>Transportation events: frequent vs severe</h4>
+<p class="s">US workplace-injury data analysed in SafetyLens</p>
+<div class="r"><span>Share of all injury cases</span><div class="t"><div class="b c" style="width:5.6%" data-tip="2.8% of injury cases"><em>2.8%</em></div></div></div>
+<div class="r"><span>Share of all deaths</span><div class="t"><div class="b f in" style="width:92%" data-tip="46% of deaths"><em>46%</em></div></div></div>
+<div class="ax"><span></span><div><span>0%</span><span>25%</span><span>50%</span></div></div>
+<p class="k">Rare events can still cause the most deaths, so risk is ranked by severity, not count alone.</p>
 </div>
-<p class="cap">Illustration of the SafetyLens risk matrix</p>
+<p class="cap">Chart from SafetyLens results</p>
 </div>
 <div class="txt">
 <span class="tag">Incident analytics</span>
@@ -402,12 +452,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </div>
 </div></section>
 
-<section class="alt" id="skills"><div class="wrap">
+<section id="skills"><div class="wrap">
 <div class="sh"><span class="eyebrow">Skills</span><h2>What I bring to a safety team</h2></div>
 <div class="sk" id="sk"></div>
 </div></section>
 
-<section id="education"><div class="wrap">
+<section class="alt" id="education"><div class="wrap">
 <div class="sh"><span class="eyebrow">Education</span><h2>Education and achievements</h2></div>
 <div class="two">
 <div class="card"><h3 class="t">Academic record</h3><ul class="tl" id="edu"></ul></div>
@@ -415,10 +465,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 </div>
 </div></section>
 
-<section id="contact" style="padding-top:0"><div class="wrap">
+<section id="contact"><div class="wrap">
 <div class="cta">
-<h2>Let's make your sites safer</h2>
-<p>Open to HSE / EHS roles. I complete my M.Tech in 2027 and am happy to walk you through my projects and plant work.</p>
+<h2>Looking for a safety engineer?</h2>
+<p>I complete my M.Tech in 2027 and am happy to walk you through my projects and plant work.</p>
+<div class="looking"><span>Safety Engineer</span><span>HSE Engineer</span><span>EHS Engineer</span><span>Process Safety</span><span>Safety Analytics</span></div>
 <div class="row">
 <a class="btn pr" href="mailto:ashminp02@gmail.com">Email me</a>
 <a class="btn" href="https://www.linkedin.com/in/ashminp">LinkedIn</a>
@@ -436,13 +487,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 {
 const $=id=>document.getElementById(id);
 const sk=[["Hazard & risk",["Risk Assessment (HIRA)","JSA / JHA","HAZID / HAZOP (working knowledge)","FMEA"]],["Investigation",["Incident Investigation","Root Cause Analysis (RCA)","CAPA","Corrective-action planning"]],["High-risk work control",["Permit-to-Work (PTW)","LOTO","Confined-Space Entry","Lifting Operations","Work at Height","Shutdown Safety Audits","Safety Inspections"]],["People & behaviour",["Behaviour-Based Safety (BBS)","Toolbox Talks","Driver Safety Cards","Field Observation"]],["Regulations & standards",["Factories Act 1948","OSH Code 2020","OSHA 29 CFR","IS 3786"]],["Safety analytics & AI",["Python","SQL","MS Excel","Power BI","PyTorch","YOLO","Transformers","Claude API"]]];
-$('sk').innerHTML=sk.map(g=>`<div class="card"><h3>${g[0]}</h3><div class="pills">${g[1].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
+const sic=['<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>','<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>','<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>','<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/>','<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>','<path d="M3 20h18M6 16v-5M11 16V7M16 16v-8M21 16V4"/>'];
+$('sk').innerHTML=sk.map((g,i)=>`<div class="card"><h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${sic[i]}</svg></span>${g[0]}</h3><div class="pills">${g[1].map(t=>`<span>${t}</span>`).join('')}</div></div>`).join('');
 const row=(t,c)=>`<li${c?' class="star"':''}><h4>${t[0]}</h4><span class="yr">${t[3]}</span><p>${t[1]}</p>${t[2]?`<span class="sc">${t[2]}</span>`:''}</li>`;
 $('edu').innerHTML=[["M.Tech, Safety Engineering and Analytics","Indian Institute of Technology Kharagpur","CGPA 8.32 / 10","2027"],["B.Tech, Mechanical Engineering","Government Engineering College Palakkad · APJ Abdul Kalam Technological University","CGPA 6.64 / 10","2024"],["Higher Secondary (Class XII)","Kerala Board of Higher Secondary Examinations","76.5%","2020"],["SSLC (Class X)","Kerala Board of Public Examinations","94.35%","2018"]].map(t=>row(t)).join('');
 $('lead').innerHTML=[["GATE 2025: All India Rank 353","Production & Industrial Engineering, score 434","","2025",1],["Teaching Assistant, Seminar (SE69001)","IIT Kharagpur","","Jul – Dec 2026"],["NSS Joint Volunteer Secretary","GEC Palakkad","","2021 – 2024"],["NSS KTU CARE Mentor","Thrissur–Palakkad region","","2021 – 2024"]].map(t=>row(t,t[4])).join('');
-const col=(r,c)=>{const v=(5-r)+c;return v>=8?'#ef4444':v>=6?'#f59e0b':v>=4?'#facc15':'#22c55e'};
-let m='';for(let r=0;r<5;r++)for(let c=0;c<5;c++)m+=`<i style="background:${col(r,c)};opacity:${.55+.09*((5-r)+c)/2}"${r===0&&c===1?' class="hl"':''}></i>`;
-$('mx').innerHTML=m;
+
 }
 </script>
 </body>
